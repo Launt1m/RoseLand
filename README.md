@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="https://i.imgur.com/your-logo.png" alt="RoseLand Logo" width="200"/>
   
   # 🌹 RoseLand Minecraft Server
   
