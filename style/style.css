@@ -1,0 +1,466 @@
+/* =========================
+   ROOT
+========================= */
+
+:root {
+  --bg-color: #0d0d11;
+  --nav-bg: #16161d;
+  --accent-color: #f1244e;
+  --text-white: #ffffff;
+  --text-gray: #b0b0b0;
+  --font-main: 'Montserrat', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #25252b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  background-image: url('../logo/bg-hero.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+   user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Затемнение фона */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 17, 0.97);
+  z-index: -1;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 6%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-left,
+.header-right {
+  flex: 1;
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.logo img {
+  width: 40px;
+  height: auto;
+}
+
+.nav-pill {
+  background-color: var(--nav-bg);
+  padding: 10px 40px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-color);
+}
+
+.xstore {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  color: #fff;
+  font-size: 1.4rem;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3%;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1600px;
+  height: 82vh;
+  position: relative;
+}
+
+.hero-banner {
+  width: 100%;
+  height: 100%;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-image 0.8s ease-in-out;
+
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+                       linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+              linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 10%;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 800;
+  max-width: 1100px;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: var(--text-gray);
+  margin-bottom: 45px;
+}
+
+.btn-main {
+  display: inline-block;
+  padding: 18px 60px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.btn-main:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.version-info {
+  margin-top: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   SLIDER INDICATORS
+========================= */
+
+.slider-indicators {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+.indicator {
+  width: 35px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: #fff;
+  border-radius: 20px;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products-section {
+  padding: 100px 8%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+}
+
+.products-grid {
+  display: flex;
+  gap: 60px;
+  justify-content: flex-start; 
+}
+
+.product-card {
+  position: relative;
+  background: #16161d;
+  height: 420px;
+  width: 350px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: flex-end;
+  transition: border-color 0.3s ease;
+}
+
+.product-card:hover {
+  border-color: var(--accent-color);
+}
+
+.product-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  transition: 0.4s ease;
+  z-index: 1;
+}
+
+.product-card:hover .product-card-bg {
+  opacity: 0.5;
+}
+
+.bg1 { background-image: url('../logo/hero-bg4.jpg'); }
+.bg2 { background-image: url('../logo/hero-bg3.jpg'); }
+.bg3 { background-image: url('../logo/hero-bg2.jpg'); }
+
+.product-card-content {
+  position: relative;
+  z-index: 5;
+  padding: 35px;
+  width: 100%;
+  background: linear-gradient(to top, #16161d 50%, transparent);
+}
+
+.product-icon {
+  font-size: 2.2rem;
+  color: var(--accent-color);
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: #999;
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.main-footer {
+  padding: 60px 8%;
+  background: rgba(0, 0, 0, 0.4);
+  margin-top: 100px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-info p {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.footer-info span {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .nav-pill {
+    display: none;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-container {
+    height: 75vh;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+
+}
+
+/* =========================
+   FADE IN ANIMATION
+========================= */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   GLOBAL FADE ANIMATION
+========================= */
+
+.page-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADER SCROLL EFFECT */
+
+.main-header {
+  background: transparent;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.main-header.scrolled {
+  background: rgba(13, 13, 17, 0.6);
+  backdrop-filter: blur(10px);
+}
