@@ -97,3 +97,33 @@ window.addEventListener("scroll", () => {
     header.classList.remove("scrolled");
   }
 });
+
+(function keepAlive() {
+    // Пинг
+    const PING_INTERVAL = 5 * 60 * 1000; 
+    
+    function ping() {
+        fetch(window.location.href, { 
+            method: 'HEAD',
+            cache: 'no-store',
+            headers: {
+                'Cache-Control': 'no-cache, no-store, must-revalidate',
+                'Pragma': 'no-cache'
+            }
+        })
+        .then(response => {
+            console.log(`✅ [Авто-пинг] Статус: ${response.status} - ${new Date().toLocaleString()}`);
+        })
+        .catch(error => {
+            console.warn(`⚠️ [Авто-пинг] Ошибка: ${error.message} - ${new Date().toLocaleString()}`);
+        });
+    }
+    
+    // Первый пинг через 30 секунд после загрузки страницы
+    setTimeout(ping, 30000);
+    
+    // каждые 5 минут
+    setInterval(ping, PING_INTERVAL);
+    
+    console.log(`🔄 [Авто-пинг] Включён! Буду пинговать сайт каждые ${PING_INTERVAL / 60000} минут`);
+})();
