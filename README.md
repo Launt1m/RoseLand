@@ -3,7 +3,7 @@
   
   # 🌹 RoseLand Minecraft Server
   
-  ### Ванильное ядро | Уникальные плагины | Собственный мод-защита
+  ### Folia Ядро | Уникальные плагины | Собственный мод-защита
   
   [![Discord](https://img.shields.io/discord/QGugVNAbrU?label=Discord&logo=discord&color=5865F2)](https://discord.com/invite/QGugVNAbrU)
   [![Modrinth](https://img.shields.io/badge/Modrinth-RoseGuard-1bd96a?logo=modrinth)](https://modrinth.com/mod/roseguard)
