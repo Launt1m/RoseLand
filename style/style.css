@@ -311,7 +311,7 @@ body::before {
   background: #16161d;
   height: 420px;
   width: 350px;
-  border-radius: 30px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
